@@ -44,9 +44,6 @@ Redes e Internet (SRI).
 
 ## Funcionamiento
 
-El funcionamiento de la aplicación se divide en los
-siguientes pasos:
-
 1. El servidor inicia un socket TCP.
 2. El servidor espera conexiones en el puerto 12000.
 3. El cliente se conecta al servidor.
@@ -57,16 +54,24 @@ siguientes pasos:
 ## Estructura del repositorio
 
     Mayusculator-TCP-Python3/
+    ├── .gitignore
     ├── README.md
-    ├── cliente/
-    │   └── TCPcliente_mayu.py
-    ├── servidor/
-    │   └── TCPservidor_mayu.py
-    └── capturas/
-        ├── ip_debian.png
-        ├── puerto_tcp.png
-        ├── servidor_tcp.png
-        └── cliente_ubuntu.png
+    └── codigo/
+        ├── clientetcp.py
+        ├── servidortcp.py
+        └── imagenes/
+            ├── 01_ip_debian.png
+            ├── 02_servidor_esperando.png
+            ├── 03_puerto_tcp.png
+            ├── 05_servidor_recibiendo.png
+            ├── Imagen pegada.png
+            ├── codigo_cliente.png
+            └── envio_cliente.png
+
+## Código fuente
+
+- [Código del servidor TCP](codigo/servidortcp.py)
+- [Código del cliente TCP](codigo/clientetcp.py)
 
 ## Instalación y ejecución
 
@@ -75,22 +80,30 @@ socket forma parte de la biblioteca estándar de Python.
 
 ### Servidor - Debian
 
-Accedemos al directorio del servidor y ejecutamos:
+Desde la carpeta principal del repositorio ejecutamos:
 
-    python3 TCPservidor_mayu.py
+```bash
+cd codigo
+python3 servidortcp.py
+```
 
-El servidor queda esperando conexiones.
+El servidor queda esperando conexiones en el puerto 12000.
 
 ### Cliente - Ubuntu
 
 Configuramos la dirección IP y el puerto del servidor:
 
-    serviNombre = '192.168.3.3'
-    serviPuerto = 12000
+```python
+serviNombre = '192.168.3.3'
+serviPuerto = 12000
+```
 
-Ejecutamos el cliente:
+Desde la carpeta principal del repositorio ejecutamos:
 
-    python3 TCPcliente_mayu.py
+```bash
+cd codigo
+python3 clientetcp.py
+```
 
 Introducimos un mensaje y comprobamos la respuesta.
 
@@ -108,33 +121,64 @@ y recibir cadenas de texto se utilizan los siguientes métodos:
 
 ### 1. Configuración de la dirección IP
 
-Se configura una dirección IP estática en Debian para
-que el servidor mantenga siempre la misma dirección.
+Se configura la dirección IP estática 192.168.3.3
+en la interfaz de red enp0s3 del servidor Debian.
 
-![Configuración IP](capturas/ip_debian.png)
+<p align="center">
+  <img src="codigo/imagenes/01_ip_debian.png" width="800" alt="Configuración IP de Debian">
+</p>
 
-### 2. Comprobación del puerto TCP
+### 2. Inicio del servidor TCP
 
-Se comprueba que el servidor está escuchando en el
-puerto TCP 12000 mediante el comando:
+Ejecutamos el programa del servidor en Debian.
+El servidor queda esperando conexiones de los clientes.
 
-    sudo ss -tlnp | grep 12000
+<p align="center">
+  <img src="codigo/imagenes/02_servidor_esperando.png" width="800" alt="Servidor esperando conexiones">
+</p>
 
-![Puerto TCP](capturas/puerto_tcp.png)
+### 3. Comprobación del puerto TCP
 
-### 3. Ejecución del servidor
+Comprobamos que el servidor está escuchando en el
+puerto TCP 12000 mediante el siguiente comando:
 
-El servidor Debian recibe el mensaje enviado desde
-el cliente Ubuntu.
+```bash
+sudo ss -tlnp | grep 12000
+```
 
-![Servidor Debian](capturas/servidor_tcp.png)
+<p align="center">
+  <img src="codigo/imagenes/03_puerto_tcp.png" width="800" alt="Comprobación del puerto TCP">
+</p>
 
-### 4. Ejecución del cliente
+### 4. Código del cliente TCP
 
-Desde Ubuntu se envía un mensaje al servidor y se
-comprueba la respuesta en mayúsculas.
+Configuramos el código del cliente en Ubuntu indicando
+la dirección IP y el puerto del servidor Debian.
 
-![Cliente Ubuntu](capturas/cliente_ubuntu.png)
+<p align="center">
+  <img src="codigo/imagenes/codigo_cliente.png" width="800" alt="Código del cliente TCP">
+</p>
+
+### 5. Envío del mensaje desde Ubuntu
+
+Ejecutamos el cliente TCP e introducimos un mensaje
+para enviarlo al servidor Debian.
+
+El resultado esperado es recibir el mismo mensaje
+convertido a mayúsculas.
+
+<p align="center">
+  <img src="codigo/imagenes/envio_cliente.png" width="800" alt="Envío del mensaje desde Ubuntu">
+</p>
+
+### 6. Recepción del mensaje en Debian
+
+En la terminal del servidor podemos observar el mensaje
+recibido desde el cliente Ubuntu.
+
+<p align="center">
+  <img src="codigo/imagenes/05_servidor_recibiendo.png" width="800" alt="Servidor recibiendo el mensaje">
+</p>
 
 ## Conclusión
 
@@ -145,18 +189,22 @@ de arquitectura cliente-servidor.
 También permite trabajar con la configuración de red,
 los puertos y el tratamiento de cadenas en Python 3.
 
+Para realizar la práctica se ha utilizado Debian como
+servidor y Ubuntu como cliente, estableciendo una
+comunicación mediante sockets TCP.
+
 ## Referencias
 
 - [Documentación oficial de Python](https://docs.python.org/es/3/)
 - [Documentación de sockets](https://docs.python.org/es/3/library/socket.html)
 - [Guía de programación con sockets](https://docs.python.org/3/howto/sockets.html)
+- [NetworkManager](https://networkmanager.dev/)
 
 ## Autores
 
-- Nombre y apellidos del alumno 1
-- Nombre y apellidos del alumno 2
+- Abraham García Sánchez
+- Pedro Manuel Herrera García
 
 ---
 
-Proyecto académico - Sistemas de Redes e Internet (SRI)
-
+**Proyecto académico - Sistemas de Redes e Internet (SRI)**
